@@ -1,95 +1,82 @@
-Welcome to the evidenciajava wiki!
-
-Contenido:
+# Acerca de la aplicación
 
 Esta aplicación simula un sistema de administración de citas médicas. Permite:
 
-Registrar doctores y pacientes.
-
-Crear y gestionar citas médicas.
-
-Asociar cada cita con un doctor y un paciente.
-
-Controlar el acceso mediante administradores.
-
-Guardar toda la información en archivos CSV para garantizar portabilidad.
+- Registrar doctores y pacientes.
+- Crear y gestionar citas médicas.
+- Asociar cada cita con un doctor y un paciente.
+- Controlar el acceso mediante administradores.
+- Guardar toda la información en archivos CSV para garantizar portabilidad.
 
 El sistema está diseñado para funcionar como una aplicación Java portable y puede compilarse como un FAT JAR, ejecutable en cualquier sistema operativo con Java instalado.
 
+# Estructura del Proyecto
 
-SistemaCitas
-Propósito: Clase principal. Contiene el menú, controla el flujo del programa.
+## 🔁 Diagrama de flujo (entrega uno)
 
-Métodos:
+![Diagrama de flujo de gestión de citas](https://github.com/user-attachments/assets/05f88d06-0b8a-4ddf-b330-0b1be9bc3c82)
 
-iniciar(): Muestra menú y controla autenticación.
+## 📦 Clases del sistema
 
-altaDoctor(): Agrega un nuevo doctor.
+### `SistemaCitas`
+- **Propósito:** Clase principal. Contiene el menú, controla el flujo del programa.
+- **Métodos:**
+  - `iniciar()`: Muestra menú y controla autenticación.
+  - `altaDoctor()`: Agrega un nuevo doctor.
+  - `altaPaciente()`: Agrega un nuevo paciente.
+  - `crearCita()`: Crea una cita nueva.
 
-altaPaciente(): Agrega un nuevo paciente.
+### `Doctor`
+- **Atributos:** `id`, `nombre`, `especialidad`.
+- **Propósito:** Representa un doctor registrado.
 
-crearCita(): Crea una cita nueva.
+### `Paciente`
+- **Atributos:** `id`, `nombre`.
+- **Propósito:** Representa un paciente registrado.
 
-Doctor
-Atributos: id, nombre, especialidad.
+### `Cita`
+- **Atributos:** `id`, `fechaHora`, `motivo`, `idDoctor`, `idPaciente`.
+- **Propósito:** Representa una cita médica.
 
-Propósito: Representa un doctor registrado.
+### `Administrador`
+- **Atributos:** `id`, `password`.
+- **Método:** `autenticar(id, contraseña)`: Verifica credenciales.
+- **Propósito:** Controla el acceso al sistema.
 
-Paciente
-Atributos: id, nombre.
+# Guías de uso, compilación y ejecución
 
-Propósito: Representa un paciente registrado.
+## Configuración
 
-Cita
-Atributos: id, fechaHora, motivo, idDoctor, idPaciente.
+1. Instala [Java JDK 17+](https://adoptium.net/).
+2. Instala [Apache Maven](https://maven.apache.org/).
+3. Clona el repositorio:
+   ```bash
+   git clone https://github.com/usuario/repositorio.git
+   cd repositorio
+   ```
 
-Propósito: Representa una cita médica.
+## Ejecución en desarrollo
 
-Administrador
-Atributos: id, password.
-
-Método: autenticar(id, contraseña): Verifica credenciales.
-
-Propósito: Controla el acceso al sistema.
-
-Configuración
-Instala [Java JDK 17+](https://adoptium.net/).
-
-Instala [Apache Maven](https://maven.apache.org/).
-
-Clona el repositorio:
-
-bash
-Copiar
-Editar
-git clone https://github.com/usuario/repositorio.git
-cd repositorio
-
-Ejecución en desarrollo
-bash
-Copiar
-Editar
+```bash
 mvn compile
 mvn exec:java -Dexec.mainClass="tu.paquete.SistemaCitas"
+```
 
-Compilar FAT JAR
-Asegúrate de tener un archivo pom.xml con el plugin maven-assembly-plugin.
+## Compilar FAT JAR
 
-Ejecuta:
+1. Asegúrate de tener un archivo `pom.xml` con el plugin `maven-assembly-plugin`.
+2. Ejecuta:
+   ```bash
+   mvn clean package
+   ```
+3. El archivo resultante estará en:
+   ```
+   target/sistema-citas-1.0-jar-with-dependencies.jar
+   ```
 
-bash
-Copiar
-Editar
-mvn clean package
-El archivo resultante estará en:
+## Ejecutar FAT JAR
 
-bash
-Copiar
-Editar
-target/sistema-citas-1.0-jar-with-dependencies.jar
-
-Ejecutar FAT JAR
-bash
-Copiar
-Editar
+```bash
 java -jar target/sistema-citas-1.0-jar-with-dependencies.jar
+```
+
